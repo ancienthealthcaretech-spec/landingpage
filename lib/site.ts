@@ -23,19 +23,17 @@ export const site = {
     qualifications: "B.A.M.S., RYT",
     path: "/dr-amal-bj/",
     // India's telemedicine guidelines for Ayurveda ask for the registration number on the doctor's website.
-    registration: null as string | null, // council and number
-    experience: null as string | null, // e.g. "12 years in practice"
-    languages: null as string | null, // e.g. "Malayalam, English and Hindi"
+    registration: "Travancore-Cochin Medical Council, TCMC 23230" as string | null,
+    experience: "5 years of experience, serving both domestic and international clients" as string | null,
+    languages: "Malayalam and English" as string | null,
     photo: null as string | null, // file name in public/images, without the size
     instagram: { label: "@dr.amal.b.j", href: "https://www.instagram.com/dr.amal.b.j/" },
   },
 
-  // Add the street and PIN code when you have them. Google needs the full address for local results.
-  address: { street: null, town: "Neyyattinkara", city: "Thiruvananthapuram", state: "Kerala", pin: null } as Address,
+  address: { street: "NMC 2 398(1), Puthanambalam", town: "Neyyattinkara", city: "Thiruvananthapuram", state: "Kerala", pin: "695123" } as Address,
 
-  // Not supplied yet. The contact page shows a placeholder for the hours.
   mapsLink: null as string | null,
-  hours: null as { label: string; schema: string[] } | null, // e.g. { label: "Mon to Sat, 9 am to 6 pm", schema: ["Mo-Sa 09:00-18:00"] }
+  hours: { label: "Monday to Saturday, 9 am to 8 pm", schema: ["Mo-Sa 09:00-20:00"] } as { label: string; schema: string[] } | null,
   googleReviewLink: null as string | null,
   googleVerification: null as string | null, // code from Google Search Console
 };

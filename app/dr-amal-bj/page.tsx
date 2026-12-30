@@ -35,7 +35,7 @@ const topics = [
 
 const faq = [
   [`How do I book a consultation with ${doctor.name}?`, `Call or message ${site.phone.label}, or use the form on this page. Mention the doctor’s name and we will confirm the appointment with you.`],
-  [`Can I consult ${doctor.name} online from another state?`, "Yes, ask for an online consultation. Therapies need a visit to the centre, and the doctor will tell you if you should be examined in person."],
+  [`Can I consult ${doctor.name} online from another state or country?`, `Yes, we welcome both domestic and international clients for online consultations${doctor.languages ? ` in ${doctor.languages}` : ""}. Therapies need a visit to the centre, and the doctor will tell you if you should be examined in person.`],
   ["What does B.A.M.S. mean?", "Bachelor of Ayurvedic Medicine and Surgery. It is India’s undergraduate degree in Ayurveda, and it takes five and a half years including the internship."],
   ["What does RYT mean?", "Registered Yoga Teacher, a credential from Yoga Alliance for teachers who have completed training of at least 200 hours at a registered school."],
   ["What should I bring?", "Recent test reports, prescriptions and a list of everything you take, including supplements. Please do not stop a prescribed medicine before you come."],
@@ -48,7 +48,7 @@ export default function DoctorPage() {
         <div className="wrap">
           <div>
             <h1>{doctor.name}, Ayurvedic doctor in Trivandrum</h1>
-            <p className="lead">An experienced Ayurvedic doctor and yoga teacher at Ancient Health Care, Neyyattinkara.</p>
+            <p className="lead">An Ayurvedic doctor and yoga teacher at Ancient Health Care, Neyyattinkara{doctor.experience ? `, with ${doctor.experience}` : ""}.</p>
             <div className="acts">
               <a className="btn gold" href="#book" data-lead="">Book a consultation</a>
               <a className="btn ghost" href={site.phone.href}>Call {site.phone.label}</a>

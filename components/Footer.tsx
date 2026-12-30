@@ -24,7 +24,8 @@ export function Footer() {
           <Link href="/ayurvedic-clinic-in-trivandrum/">Visit from Trivandrum</Link>
         </nav>
         <address>
-          <span>{site.address.town}, {site.address.city}, {site.address.state}</span>
+          <span>{site.address.street && `${site.address.street}, `}{site.address.town}, {site.address.city}, {site.address.state}{site.address.pin && ` ${site.address.pin}`}</span>
+          {site.hours && <span>{site.hours.label}</span>}
           <a href={site.phone.href}>{site.phone.label}</a>
           <a href={site.whatsappLink}>WhatsApp</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
