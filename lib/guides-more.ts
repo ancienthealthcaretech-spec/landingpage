@@ -1,0 +1,286 @@
+import type { Guide } from "./guides";
+
+// Facts with a source are listed under `sources`. The rest describes Ayurvedic tradition or common practice.
+const nccih: [string, string] = ["NCCIH, Ayurvedic Medicine: In Depth", "https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth"];
+const seasons: [string, string] = ["Thakkar and others, review of ritucharya (seasonal regimen), PMC3361919", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3361919"];
+const activity: [string, string] = ["World Health Organization, Physical activity fact sheet", "https://www.who.int/news-room/fact-sheets/detail/physical-activity"];
+const icmr: [string, string] = ["All India Radio News on the ICMR-NIN Dietary Guidelines for Indians, 2024", "https://newsonair.gov.in/icmr-releases-upgraded-dietary-guidelines-for-indians"];
+const ethics: [string, string] = ["NCISM Ethics and Registration Regulations, 2023", "https://www.legitquest.com/act/national-commission-for-indian-system-of-medicine-ethics-and-registration-regulations-2023/EE0B"];
+const postnatal: [string, string] = ["World Health Organization, recommendations on postnatal care", "https://www.ncbi.nlm.nih.gov/books/NBK190090/"];
+const afterBirth: [string, string] = ["NHS, Your body after the birth", "https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/your-body/"];
+const updated = "2026-12-27";
+
+export const moreGuides: Guide[] = [
+  {
+    slug: "check-ayurvedic-doctor-registration", topic: "choosing",
+    title: "How to check an Ayurvedic doctor’s registration in Kerala",
+    summary: "Where the registration number should appear, what to ask at the desk and what to do if something does not add up.",
+    image: "oil-therapy", updated,
+    sections: [
+      { heading: "Why registration matters", text: [
+        "Registration shows that a doctor is on an official register and answers to a council. In India, Ayurvedic practice is regulated by the National Commission for Indian System of Medicine, known as NCISM, together with the state councils.",
+      ] },
+      { heading: "Where to look", text: ["Under the 2023 NCISM regulations, you should be able to find these without asking:"], list: [
+        "The registration certificate, displayed at the clinic.",
+        "The registration number on your prescription.",
+        "The same number on certificates and money receipts.",
+        "The doctor’s name, designation and registration details on the letterhead.",
+      ] },
+      { heading: "What to ask", list: [
+        "“Could I have the doctor’s full name and registration number?”",
+        "“Which council is the registration with?”",
+        "“Will this doctor see me, or someone else?”",
+        "“Who will carry out the therapy, and what training do they have?”",
+      ] },
+      { heading: "If the details do not match", text: [
+        "Start by asking the clinic, as a missing number can be a simple oversight. If the answer is unclear, contact the state council with the name and number before you begin treatment.",
+      ] },
+      { heading: "Keep your records", text: [
+        "You are entitled to your medical records. The regulations treat it as misconduct if a practitioner does not provide requested records within seven days, unless you already have them. Keep every prescription, because it helps the next doctor you see.",
+      ] },
+    ],
+    sources: [ethics], related: ["ayurvedic-consultation"],
+  },
+  {
+    slug: "are-ayurvedic-medicines-safe", topic: "choosing",
+    title: "Are Ayurvedic medicines safe? How to read the label",
+    summary: "What a proper label shows, why heavy metals are a real concern and what to tell every doctor you see.",
+    image: "pharmacy", updated,
+    sections: [
+      { heading: "Natural does not always mean safe", text: [
+        "Herbs and minerals act on the body, so they can cause side effects and may affect other medicines. The US National Center for Complementary and Integrative Health warns that some Ayurvedic preparations contain lead, mercury or arsenic in amounts that can be toxic.",
+        "This is a reason to be careful about where a medicine comes from, not a reason to panic about every product.",
+      ] },
+      { heading: "What the label should show", text: ["In India, Rule 161 of the Drugs and Cosmetics Rules sets out what an Ayurvedic medicine label must carry:"], list: [
+        "The words “Ayurvedic medicine”.",
+        "A true list of ingredients.",
+        "The manufacturer’s name and address.",
+        "The manufacturing licence number and batch number.",
+        "The date of manufacture and the expiry date.",
+        "A caution to take it under medical supervision, where the medicine contains certain listed substances.",
+      ] },
+      { heading: "Do not take it if", list: [
+        "It comes in an unlabelled packet or bottle.",
+        "The seller will not say who made it.",
+        "It promises a quick or guaranteed cure.",
+        "It belongs to someone else, even if your concern sounds the same.",
+      ] },
+      { heading: "Tell every doctor everything you take", text: [
+        "Bring a list of all your medicines, tablets, powders and supplements to every appointment. This matters most if you are pregnant or breastfeeding, have kidney, liver or heart disease, take blood thinners, or have surgery planned.",
+        "Please do not stop a prescribed medicine to start an Ayurvedic one without speaking to the doctor who prescribed it.",
+      ] },
+      { heading: "If you feel unwell after a medicine", text: ["Stop taking it, keep the packet and call the doctor who prescribed it. Go to a hospital for trouble breathing, swelling of the face, severe vomiting, confusion or yellowing of the eyes."] },
+    ],
+    sources: [nccih, ["Mondaq, Labelling requirements of Ayurvedic drugs", "https://mondaq.co.uk/india/healthcare/1043160/labelling-requirements-of-ayurvedic-drugs"]],
+    related: ["ayurvedic-consultation"],
+  },
+  {
+    slug: "before-and-after-ayurvedic-treatment", topic: "therapies",
+    title: "Before and after an Ayurvedic treatment: food, bath and rest",
+    summary: "A simple checklist for the day of your abhyanga, shirodhara, kizhi or vasthi.",
+    image: "oils", updated,
+    sections: [
+      { heading: "The day before", list: ["Sleep on time.", "Put your reports and medicine list in your bag.", "Tell us if you have a fever, a cold, a skin infection or an open wound, as treatment may need to wait."] },
+      { heading: "On the day", list: ["Avoid a heavy meal just before your session.", "Wear loose clothes that can take a little oil.", "Leave jewellery at home.", "Arrive early, so you are not rushed."] },
+      { heading: "Speak up during the session", text: ["Tell the therapist straight away if the oil or bundle is too hot, the pressure is too much, or you feel dizzy or uneasy. A good therapist expects you to say so."] },
+      { heading: "Straight afterwards", list: ["Sit up slowly. Oil and warmth can leave you light-headed.", "Watch your step, because oily feet slip easily.", "Rest before you drive or ride home.", "Bathe in warm water when your therapist says it is time."] },
+      { heading: "The rest of the day", text: ["Keep food light and warm, and leave hard exercise for another day. Ayurvedic tradition also advises keeping away from cold wind and strong sun after oil and heat treatments."] },
+      { heading: "Call us if", text: ["You notice a rash, pain that is new or getting worse, or you simply feel unwell. If the symptom is severe, go to a hospital first."] },
+    ],
+    related: ["abhyanga", "shirodhara", "kizhi", "vasthi"],
+  },
+  {
+    slug: "karkidaka-chikitsa-monsoon-ayurveda", topic: "seasons",
+    title: "Karkidaka chikitsa: Kerala’s monsoon season of care",
+    summary: "What happens in the month of Karkidakam, what goes into the kanji and how to plan treatment around the rain.",
+    image: "janu-vasthi", updated,
+    sections: [
+      { heading: "What is Karkidakam?", text: [
+        "Karkidakam is the last month of the Malayalam calendar and falls in July and August, when the monsoon is strong. Kerala families have long treated it as a time to slow down, eat simply and look after the body.",
+      ] },
+      { heading: "Why the monsoon?", text: [
+        "Ayurveda gives each season its own routine, called ritucharya. The classical texts describe digestion as weaker in the rains and vata as disturbed, so they advise light, warm, freshly cooked food, boiled water and oil massage.",
+      ] },
+      { heading: "Karkidaka kanji", text: [
+        "This is a medicinal rice gruel, eaten warm. Kerala Tourism describes it as njavara rice cooked with 12 to 24 medicinal herbs. Recipes differ between families and physicians, so ask before using a ready-made packet if you are pregnant, have diabetes or kidney disease, or take regular medicines.",
+      ] },
+      { heading: "Treatments people ask for", list: ["Abhyanga, the warm oil massage.", "Kizhi, with heated herbal bundles.", "Pizhichil and other dhara therapies.", "Panchakarma, only when a physician prescribes it."] },
+      { heading: "Simple habits at home", list: ["Drink boiled water.", "Eat freshly cooked food while it is warm.", "Dry off soon after getting wet.", "Keep to a regular bedtime.", "Clear standing water around the house, as mosquitoes breed in it."] },
+      { heading: "Fever in the monsoon needs a doctor", text: ["Dengue, leptospirosis and other infections rise with the rain. Do not book a massage for a fever. See a doctor and get tested."] },
+      { heading: "Plan early", text: ["Karkidakam is a popular time for treatment in Kerala. Have your consultation a few weeks ahead, so the physician can decide what suits you and how many days you need."] },
+    ],
+    sources: [["Kerala Tourism, Karkidakam season of rejuvenation", "https://www.keralatourism.org/kerala-article/karkidakam-season-rejuvenation/120"], seasons],
+    related: ["abhyanga", "kizhi", "pizhichil-dhara"],
+  },
+  {
+    slug: "vata-pitta-kapha-explained", topic: "daily-life",
+    title: "Vata, pitta and kapha explained simply",
+    summary: "What the three doshas mean, how constitution differs from imbalance and what the idea can and cannot tell you.",
+    image: "herbs", focus: "20% 80%", updated,
+    sections: [
+      { heading: "Three patterns, not three types of people", text: ["Ayurveda describes the body through three doshas. Everyone has all three. What differs is the proportion, and which one tends to lead."] },
+      { heading: "Vata: movement", text: ["Vata is linked with space and air. Its qualities are light, dry, cool and changeable. In tradition, people with more vata are described as quick, lively and easily tired by irregular days."] },
+      { heading: "Pitta: heat", text: ["Pitta is linked with fire and water. Its qualities are hot, sharp and intense. People with more pitta are described as focused, with a strong appetite and little patience for heat."] },
+      { heading: "Kapha: steadiness", text: ["Kapha is linked with water and earth. Its qualities are heavy, cool, smooth and stable. People with more kapha are described as calm and strong, and slower to get going."] },
+      { heading: "Prakriti and vikriti", text: ["Prakriti is your natural constitution, which tradition says stays with you for life. Vikriti is how things are now, after a late night, a season or a stressful month. A physician looks at both."] },
+      { heading: "What the doshas cannot do", text: ["Doshas are a traditional way of describing people. They are not a medical test, and they cannot confirm or rule out a disease. If you have symptoms, you may still need an examination, blood tests or a scan."] },
+      { heading: "Use it gently", list: ["Notice your patterns with food, sleep and weather.", "Make one small change at a time.", "Avoid cutting out whole food groups because of a quiz.", "Ask a physician for a proper prakruthi assessment."] },
+    ],
+    see: ["Take the dosha quiz", "/dosha-quiz/"], related: ["ayurvedic-consultation"],
+  },
+  {
+    slug: "dinacharya-daily-routine", topic: "daily-life",
+    title: "Dinacharya: an Ayurvedic daily routine that fits a working day",
+    summary: "The classical routine, cut down to what a busy person can keep. Start with three habits.",
+    image: "yoga-sunrise", focus: "28% 32%", updated,
+    sections: [
+      { heading: "What dinacharya means", text: ["Dinacharya means daily routine. The idea is that regular hours for waking, eating, moving and sleeping support good health more than occasional big efforts."] },
+      { heading: "The 20-minute morning", list: ["Wake at the same time each day.", "Drink a glass of water.", "Clean your teeth and tongue.", "Stretch or do gentle yoga for ten minutes.", "Sit quietly and breathe for two minutes before you pick up your phone."] },
+      { heading: "At midday", text: ["Ayurveda places the main meal around noon. If you carry lunch to work, make it your most complete meal, with vegetables and a source of protein, and eat it sitting down and away from the screen."] },
+      { heading: "In the evening", text: ["Walk for a while after work and have a lighter dinner, at least two hours before bed if you can. Dim the lights and leave your phone outside the bedroom."] },
+      { heading: "Once a week", text: ["Set aside time for warm oil massage before your bath. Even ten minutes on the feet, legs and scalp is a good start."] },
+      { heading: "Working night shifts?", text: ["Keep the order even if the clock is different. Sleep in a dark room at a regular time, eat your main meal before the shift and keep food during the night light."] },
+      { heading: "How to make it last", text: ["Choose three habits, not ten. Keep them for two weeks before you add another. Missing one day does not matter, so carry on the next."] },
+    ],
+    related: ["therapeutic-yoga", "ayurvedic-consultation"],
+  },
+  {
+    slug: "abhyanga-at-home", topic: "therapies",
+    title: "Abhyanga at home: how to give yourself an oil massage",
+    summary: "Step-by-step self-massage with warm oil, how to choose the oil and when to skip it.",
+    image: "abhyanga", updated,
+    sections: [
+      { heading: "What you need", list: ["Two to three tablespoons of oil. Coconut and sesame are common in Kerala.", "A bowl of hot water to warm the oil bottle.", "An old towel for the floor.", "About 20 minutes before your bath."] },
+      { heading: "Test the oil first", text: ["Rub a little on your inner arm and wait a day. If the skin itches or turns red, do not use it. Avoid sesame oil if you have a sesame allergy, and use nut oils only if you are sure they are safe for you."] },
+      { heading: "Step by step", ordered: true, list: ["Stand the oil bottle in hot water until the oil is comfortably warm. Test a drop on your wrist.", "Start with the scalp and ears, using your fingertips.", "Use long strokes on the arms and legs, and circles over the joints.", "Move your palm gently around the belly in a clockwise circle.", "Finish with the soles of your feet.", "Rest for 10 to 15 minutes, then bathe in warm water with a mild cleanser."] },
+      { heading: "Take care on the floor", text: ["Oil makes tiles slippery. Sit down to do your feet, wipe them before you stand and clean the bathroom floor afterwards."] },
+      { heading: "Skip it if", list: ["You have a fever or an infection.", "The skin is broken, burnt or has a rash.", "One leg is swollen, red or painful, which needs a doctor the same day.", "You have had recent surgery, unless your doctor agrees."] },
+      { heading: "Home massage and clinic abhyanga", text: ["At home you choose a simple oil and light pressure. At the centre, a physician first checks what suits you, and a trained therapist works at an even pace while you rest."] },
+    ],
+    related: ["abhyanga"],
+  },
+  {
+    slug: "ayurvedic-eating-with-kerala-food", topic: "daily-life",
+    title: "Eating well the Ayurvedic way, with everyday Kerala food",
+    summary: "How ahara, the Ayurvedic view of food, fits puttu, matta rice, thoran and sambar.",
+    image: "kerala-meal", updated,
+    sections: [
+      { heading: "How you eat comes first", text: ["Ahara means food and how we take it. Tradition asks for freshly cooked meals, eaten warm, at regular times, in a calm place and only when you are hungry. None of this needs special ingredients."] },
+      { heading: "Build a balanced plate", list: ["Make vegetables a large part of the meal, such as thoran, avial or a simple salad.", "Add protein: cherupayar, kadala, parippu, egg, fish or curd.", "Keep rice to a sensible share. Matta rice keeps more of the bran than white rice.", "Use coconut and oil for flavour, in small amounts."] },
+      { heading: "Six tastes on one leaf", text: ["Ayurveda speaks of six tastes: sweet, sour, salty, pungent, bitter and astringent. A sadya shows the idea well. On a normal day, one bitter or leafy dish next to your usual curry brings more variety."] },
+      { heading: "Everyday swaps", list: ["Puttu with kadala instead of puttu with sugar.", "Sambharam instead of a soft drink.", "Fruit or a handful of nuts instead of fried snacks.", "Steamed or curried fish instead of deep-fried."] },
+      { heading: "Go easy on salt", text: ["India’s national dietary guidelines advise no more than 5 g of salt a day. Pickle, pappadam, chips and packaged food add up quickly, so keep them for taste, not for every meal."] },
+      { heading: "When you need a personal plan", text: ["General advice does not suit everyone. Speak to your doctor first if you have diabetes, kidney disease, high blood pressure or an eating disorder, or if you are pregnant or breastfeeding."] },
+    ],
+    sources: [icmr], related: ["ayurvedic-consultation"],
+  },
+  {
+    slug: "better-sleep-evening-routine", topic: "daily-life",
+    title: "Better sleep: an evening routine from Ayurveda and modern advice",
+    summary: "Where the two agree, an hour-by-hour plan and when poor sleep needs a doctor.",
+    image: "shirodhara", updated,
+    sections: [
+      { heading: "Sleep is one of the three pillars", text: ["Classical Ayurveda counts sleep, or nidra, among three pillars that hold up health, along with food and a balanced life. Modern sleep advice starts in the same place: keep regular hours."] },
+      { heading: "Your last three hours", ordered: true, list: ["Three hours before bed, finish dinner and keep it light.", "Two hours before, take no more tea or coffee. Many people need to stop much earlier in the day.", "One hour before, put away the phone, TV and laptop.", "Half an hour before, wash your feet in warm water and rub in a little oil. Wipe them dry so you do not slip.", "At bedtime, make the room dark, quiet and cool."] },
+      { heading: "If you are still awake", text: ["The NHS suggests getting up after about 20 minutes and doing something relaxing in low light, then going back to bed when you feel sleepy. Lying there trying harder rarely helps."] },
+      { heading: "If worries keep you up", text: ["Write tomorrow’s tasks on paper before you go to bed. Slow breathing, with the breath out a little longer than the breath in, can help you settle."] },
+      { heading: "Where therapies fit", text: ["Many people find shirodhara and abhyanga relaxing. They are not a replacement for finding out why you sleep badly, so the physician will ask about that first."] },
+      { heading: "See a doctor if", list: ["Poor sleep has lasted for weeks and affects your day.", "You snore loudly, gasp or stop breathing in your sleep.", "You fall asleep while driving or working.", "You feel low, anxious or hopeless most days."] },
+    ],
+    sources: [["NHS, How to fall asleep faster and sleep better", "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/"]],
+    related: ["shirodhara", "abhyanga"],
+  },
+  {
+    slug: "healthy-weight-habits-that-last", topic: "daily-life",
+    title: "Healthy weight habits that last, without crash diets",
+    summary: "Small changes in food, movement and sleep, and how to keep going when motivation fades.",
+    image: "kerala-meal", focus: "30% 50%", updated,
+    sections: [
+      { heading: "Why quick plans fade", text: ["A plan that leaves you hungry, tired and eating separately from your family is hard to keep. Habits that fit your home, work and taste have a better chance of lasting."] },
+      { heading: "Start with what you can count", list: ["Meals eaten at regular times.", "Minutes walked in a day.", "Hours slept at night.", "Sweet drinks in a week."] },
+      { heading: "Move more", text: ["The World Health Organization counts adults as inactive if they do less than 150 minutes of moderate activity a week. That is about 22 minutes a day. Brisk walking counts, and any amount is better than none. Add exercises that strengthen your muscles when you can."] },
+      { heading: "Change one meal at a time", text: ["Begin with the meal that causes the most trouble. For many people it is the evening snack. Plan something filling for that hour, such as boiled kadala, fruit or buttermilk, before hunger decides for you."] },
+      { heading: "What Ayurveda adds", text: ["An Ayurvedic physician looks at digestion, sleep, stress and constitution as well as food. The advice is personal, and it changes as you do."] },
+      { heading: "Watch out for", list: ["Promises of a fixed number of kilos in a fixed number of days.", "Powders or tablets without a proper label.", "Plans that skip meals for days.", "Before and after photos in place of a medical assessment."] },
+      { heading: "Check your health first", text: ["Weight can change because of thyroid problems, medicines, pregnancy, low mood and other conditions. See a doctor if you gain or lose weight without trying."] },
+    ],
+    sources: [activity, icmr], see: ["See the 150-day programme", "/ayurvedic-weight-management-programme/"], related: ["ayurvedic-consultation", "therapeutic-yoga"],
+  },
+  {
+    slug: "first-40-days-after-delivery", topic: "mother-baby",
+    title: "The first 40 days after delivery: a Kerala mother’s guide",
+    summary: "Rest, food, bathing and visitors, with the check-ups you should not miss.",
+    image: "newborn-feet", updated,
+    sections: [
+      { heading: "A tradition with a good idea in it", text: ["Kerala families set aside the weeks after birth for prasava raksha, the care of the new mother. Ayurveda calls it sutika paricharya. At its heart is something every mother needs: rest, warm food and people who help."] },
+      { heading: "Check-ups to keep", text: ["The World Health Organization recommends check-ups for mother and baby within the first day, on day three, between days 7 and 14, and at six weeks. Keep these even if you feel well, and continue your baby’s vaccinations as advised."] },
+      { heading: "Rest, but keep moving", text: ["Lying down all day is not the goal. WHO advises gentle movement as soon as it is appropriate, along with time to rest. Short walks at home are a good beginning. After a C-section, follow your surgeon’s advice on lifting and stairs."] },
+      { heading: "Food and water", list: ["Eat regular, freshly cooked meals with enough protein.", "Include vegetables, fruit and fibre to help prevent constipation.", "Drink water through the day, especially when breastfeeding.", "Take iron and folic acid for as long as your doctor advises.", "Avoid strict food bans unless your doctor has a reason for them."] },
+      { heading: "What is normal", text: ["Bleeding is heavy at first, then slows over a few weeks. Cramps while breastfeeding, tiredness and tearful moments are common. If low mood lasts or you feel unable to cope, tell someone and speak to your doctor."] },
+      { heading: "Practices to avoid for the baby", list: ["Giving honey, sugar water or anything other than breast milk, unless a doctor advises it.", "Putting oil in the nose or ears.", "Putting powder, ash or paste on the cord.", "Bathing the baby in the first 24 hours."] },
+      { heading: "Go to a hospital straight away for", list: ["Sudden or very heavy bleeding, or feeling faint.", "Fever, shivering or a foul-smelling discharge.", "A severe headache, blurred vision or a fit.", "Chest pain, breathlessness, or pain and swelling in one leg.", "Thoughts of harming yourself or your baby.", "A baby who stops feeding, breathes fast, feels very hot or cold, or is hard to wake."] },
+    ],
+    sources: [postnatal, afterBirth], see: ["See Sutika Care", "/ayurvedic-postnatal-care/"], related: ["ayurvedic-consultation", "abhyanga"],
+  },
+  {
+    slug: "vethu-kuli-postnatal-bath", topic: "mother-baby",
+    title: "Vethu kuli: Kerala’s herbal bath after delivery, done safely",
+    summary: "What the bath involves, how to keep the water safe and when to wait.",
+    image: "herbal-bath", updated,
+    sections: [
+      { heading: "What is vethu kuli?", text: ["Vethu kuli, also written vethukuli, is a traditional bath for mothers after childbirth. Water is heated with medicinal leaves, and the mother usually has an oil massage before she bathes. The leaves, the oil and the number of days differ from one family and region to the next."] },
+      { heading: "Why mothers value it", text: ["It is warm, private time with someone looking after you. That comfort is worth something in itself. There is little good research on the bath as a treatment, so be careful with anyone who promises that it will fix a medical problem."] },
+      { heading: "Before you start", list: ["Ask your obstetrician if you are ready, above all after a C-section, stitches or heavy bleeding.", "Tell the physician about allergies, blood pressure and all your medicines.", "Test the oil and the herbal water on a small patch of skin."] },
+      { heading: "Keep the water safe", list: ["Let boiled water cool. Test it with your elbow, because it should feel warm and never hot.", "Do not throw or splash hot water on the belly.", "Sit on a steady stool with a dry floor around you.", "Have another adult close by, since heat can make you faint.", "Finish while you still feel comfortable."] },
+      { heading: "Stitches and wounds", text: ["The NHS advises bathing stitches every day with plain warm water and patting them dry. Keep herbal water, oil and paste away from a C-section wound or stitches until your doctor says they have healed."] },
+      { heading: "Stop and call a doctor if", list: ["You feel dizzy, breathless or have chest pain.", "Bleeding becomes heavier.", "The wound is red, swollen, open or leaking.", "You have a fever."] },
+      { heading: "The bath is for the mother", text: ["A newborn needs something different. WHO advises waiting at least 24 hours before the first bath. After that, use plain lukewarm water unless your paediatrician says otherwise."] },
+    ],
+    sources: [afterBirth, postnatal], see: ["See Sutika Care", "/ayurvedic-postnatal-care/"], related: ["abhyanga"],
+  },
+  {
+    slug: "starting-yoga-when-you-feel-stiff", topic: "daily-life",
+    title: "Starting yoga when you feel stiff, busy or out of practice",
+    summary: "A gentle ten-minute sequence, common mistakes and when to have a teacher beside you.",
+    image: "yoga-sunrise", focus: "28% 50%", updated,
+    sections: [
+      { heading: "You do not need to be flexible", text: ["Flexibility comes with practice, so it is not a condition for starting. A chair, a mat and ten quiet minutes are enough."] },
+      { heading: "A ten-minute start", ordered: true, list: ["Sit tall and take ten slow breaths.", "Roll your shoulders and turn your head gently from side to side.", "On hands and knees, round and lower your back eight times.", "Stand and reach both arms up, then let them down, five times.", "Hold a wall and stand on one leg, 20 seconds each side.", "Lie on your back with knees bent and rest for two minutes."] },
+      { heading: "Three common mistakes", list: ["Holding the breath. If you cannot breathe easily, ease off.", "Copying a hard pose from a video.", "Pushing through sharp pain. A stretch is fine, pain is not."] },
+      { heading: "How often?", text: ["Ten minutes on most days does more for a habit than one long class a month. Yoga can sit alongside brisk walking, which helps you reach the 150 minutes of weekly activity that WHO uses as its measure for adults."] },
+      { heading: "Have a teacher beside you if", list: ["You are pregnant or gave birth recently.", "You have had surgery, a fracture or a slipped disc.", "You have high blood pressure, glaucoma or heart disease.", "You lose your balance easily."] },
+      { heading: "Group or one to one?", text: ["A group keeps you regular and costs less effort to begin. Individual therapeutic yoga suits you better if you have pain, an injury or a health condition, because the session is planned around you."] },
+    ],
+    sources: [activity], related: ["therapeutic-yoga"],
+  },
+  {
+    slug: "back-and-neck-pain-desk-work", topic: "daily-life",
+    title: "Desk work, back and neck pain: what helps and when to see a doctor",
+    summary: "Small changes for your workday, where kati and greeva vasthi fit, and the warning signs to know.",
+    image: "kati-vasthi", updated,
+    sections: [
+      { heading: "The good news", text: ["The NHS says back pain usually improves on its own within a few weeks. Staying active helps more than long periods in bed."] },
+      { heading: "Fix the desk first", list: ["Raise the screen so its top edge is near eye level.", "Keep your feet flat and your lower back supported.", "Hold your phone up, instead of bending your neck down to it.", "Stand and move for a minute or two every half hour."] },
+      { heading: "Three moves for the workday", ordered: true, list: ["Sit tall and draw your shoulder blades together, ten times.", "Turn your head slowly to each side, five times.", "Stand, put your hands on your hips and lean back a little, five times."] },
+      { heading: "Where Ayurvedic therapies fit", text: ["In kati vasthi, warm oil is held in a dough ring on the lower back. Greeva vasthi is the same for the neck. People choose them for warmth and relief, alongside movement. A physician should examine you first, because not every back pain is suitable."] },
+      { heading: "See a doctor if", list: ["Pain has not improved after a few weeks.", "It is worse at night or does not ease with rest.", "You have lost weight without trying.", "You feel feverish or generally unwell."] },
+      { heading: "Go to a hospital straight away if", list: ["You have pain, tingling, weakness or numbness in both legs.", "You cannot feel the area around the genitals or anus.", "Your bladder or bowel control has changed.", "You also have chest pain.", "The pain began after a serious accident."] },
+    ],
+    sources: [["NHS, Back pain", "https://www.nhs.uk/conditions/back-pain/"]], related: ["vasthi", "therapeutic-yoga", "soft-tissue-therapy"],
+  },
+  {
+    slug: "hair-oiling-the-kerala-way", topic: "daily-life",
+    title: "Hair oiling the Kerala way: how to do it, and what it cannot do",
+    summary: "A simple weekly method, tips for an oily scalp or dandruff, and when hair fall needs a doctor.",
+    image: "shirodhara-portrait", focus: "50% 70%", updated,
+    sections: [
+      { heading: "Why people oil their hair", text: ["Oil makes hair smoother and easier to comb, and a slow scalp massage is relaxing. In Kerala it is often coconut oil, plain or warmed with leaves such as curry leaf or hibiscus."] },
+      { heading: "A simple weekly method", ordered: true, list: ["Comb out knots while the hair is dry.", "Warm one or two tablespoons of oil. It should feel barely warm.", "Part the hair and use your fingertips, not nails, on the scalp for five minutes.", "Smooth what is left through the ends.", "Leave it for 30 minutes to an hour.", "Wash with a mild shampoo and dry the hair well."] },
+      { heading: "If your scalp is oily or flaky", text: ["Keep oil to the ends of the hair and leave it on for less time. Heavy oiling can make some flaky scalps worse. If flakes, itching or redness carry on, have it checked before you try another oil."] },
+      { heading: "What oil cannot do", text: ["Hair fall has many causes, including family history, illness, childbirth, tight hairstyles and scalp infections. Oil does not treat these, so the first step is to find the cause."] },
+      { heading: "How much hair fall is normal?", text: ["The American Academy of Dermatology says losing 50 to 100 hairs a day is normal. Extra shedding a few months after giving birth is also common."] },
+      { heading: "See a doctor if", list: ["Hair comes out in patches.", "Your parting is widening or the hairline is moving back.", "The scalp is painful, crusted or scarred.", "Heavy shedding began after an illness or a new medicine."] },
+    ],
+    sources: [["American Academy of Dermatology, Hair loss: Overview", "https://aad.org/public/diseases/hair-loss/causes/fall-out"]], related: ["head-therapies", "ayurvedic-consultation"],
+  },
+];

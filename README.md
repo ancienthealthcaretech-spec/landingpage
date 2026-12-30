@@ -72,4 +72,3 @@ Treatments a visitor adds to their visit are remembered only in that visitor's b
 - Verses, their word meanings and the dosha qualities are in `lib/sanskrit.ts`. Have the physician read them.
 - Headings use Gotu (Latin and Devanagari) and Manjari (Malayalam). Both are free to use under the SIL Open Font License.
 - The brass lamp is drawn with Three.js in `lib/lamp.ts`. It loads only when a visitor scrolls near it. Without WebGL the section shows its text alone.
-# landingpage
