@@ -30,6 +30,17 @@ export function Booking({
           </dl>
         </div>
         <EnquiryForm topic={topic} />
+        {site.mapsEmbed && (
+          <div className="map">
+            <iframe
+              src={site.mapsEmbed}
+              title={`Map showing ${site.name} in ${site.address.town}`}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+        )}
       </div>
     </section>
   );

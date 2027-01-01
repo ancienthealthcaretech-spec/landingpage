@@ -32,7 +32,8 @@ export const site = {
 
   address: { street: "NMC 2 398(1), Puthanambalam", town: "Neyyattinkara", city: "Thiruvananthapuram", state: "Kerala", pin: "695123" } as Address,
 
-  mapsLink: null as string | null,
+  mapsLink: "https://www.google.com/maps/search/?api=1&query=8.41259392182824%2C77.06222329143249" as string | null,
+  mapsEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1662.5793041840693!2d77.06222329143249!3d8.41259392182824!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05afad9cbed0af%3A0x12a541fe8241d93a!2sAncient%20Health%20Care!5e0!3m2!1sen!2sin!4v1798800202126!5m2!1sen!2sin" as string | null,
   hours: { label: "Monday to Saturday, 9 am to 8 pm", schema: ["Mo-Sa 09:00-20:00"] } as { label: string; schema: string[] } | null,
   googleReviewLink: null as string | null,
   googleVerification: null as string | null, // code from Google Search Console

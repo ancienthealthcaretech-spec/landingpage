@@ -208,6 +208,8 @@ body:has(.visitbar) { padding-bottom: calc(146px + env(safe-area-inset-bottom, 0
 .booking dl { display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; margin-top: 32px; }
 .booking dt { color: var(--soft); }
 .booking dd { font-weight: 600; overflow-wrap: anywhere; }
+.booking .map { grid-column: 1 / -1; border-radius: 16px; overflow: hidden; border: 1px solid rgba(25, 69, 43, 0.12); background: var(--sand, #efe9dc); }
+.booking .map iframe { display: block; width: 100%; height: clamp(280px, 34vw, 400px); border: 0; }
 mark { background: #ffe9a8; color: #4a3600; padding: 2px 8px; border-radius: 4px; font-weight: 500; }
 .enquiry { display: grid; gap: 20px; background: #fff; border-radius: 28px; padding: clamp(24px, 3.4vw, 44px); }
 .enquiry label { display: grid; gap: 6px; font-weight: 600; font-size: var(--small); }
